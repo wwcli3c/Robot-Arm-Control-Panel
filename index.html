@@ -46,7 +46,7 @@
 
   function savePose() {
     const data = sliders.map(i => document.getElementById('m'+i).value);
-    fetch('save_pose.php', {
+    fetch('api/save_pose.php', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({ motors: data })
@@ -54,7 +54,7 @@
   }
 
   function runPose() {
-    fetch('get_run_pose.php')
+    fetch('api/next_pose.php')
       .then(res => res.json())
       .then(data => {
         if (data && data.id) {
@@ -62,13 +62,13 @@
             document.getElementById('m'+v).value = data['motor'+(i+1)];
             document.getElementById('v'+v).innerText = data['motor'+(i+1)];
           });
-          fetch('update_status.php?id=' + data.id); // reset status
+          fetch('api/complete_pose.php?id=' + data.id); // reset status
         }
       });
   }
 
   function removePose(id) {
-    fetch('remove_pose.php?id=' + id).then(loadTable);
+    fetch('api/delete_pose.php?id=' + id).then(loadTable);
   }
 
   function loadPose(motors) {
@@ -79,7 +79,7 @@
   }
 
   function loadTable() {
-    fetch('get_all_poses.php')
+    fetch('api/list_poses.php')
       .then(res => res.json())
       .then(data => {
         let html = '<table><tr><th>#</th><th>Motor 1</th><th>Motor 2</th><th>Motor 3</th><th>Motor 4</th><th>Motor 5</th><th>Motor 6</th><th>Action</th></tr>';

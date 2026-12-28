@@ -1,0 +1,13 @@
+CREATE DATABASE IF NOT EXISTS robot_arm;
+USE robot_arm;
+
+CREATE TABLE IF NOT EXISTS poses (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    motor1 INT NOT NULL,
+    motor2 INT NOT NULL,
+    motor3 INT NOT NULL,
+    motor4 INT NOT NULL,
+    motor5 INT NOT NULL,
+    motor6 INT NOT NULL,
+    status TINYINT DEFAULT 1
+);

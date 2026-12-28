@@ -1,38 +1,43 @@
-# Robot-Arm-Control-Panel
+# Robot Arm Control Panel
 
-Robot Arm Control Panel
-This project is a web-based control interface for a robotic arm with 6 motors (degrees of freedom). It allows users to control, save, run, and manage multiple motor positions through a simple webpage.
+A web interface for positioning a six-motor robotic arm. Operators set each joint with a slider, save positions to a database, and load or queue them later.
 
-Features
-Control 6 motor angles using sliders.
+![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 
-Save motor positions ("poses") into a MySQL database.
+![Control panel with six motor sliders and a table of saved poses](interface.png)
 
-Load and run saved poses.
+## How it works
 
-View a table of all saved poses.
+```mermaid
+flowchart LR
+    U[Browser panel] -->|fetch, JSON| P[PHP endpoints]
+    P --> D[("MySQL<br/>poses")]
+    C["Arm controller<br/>(not included)"] -.->|next pose| P
+```
 
-Remove unwanted poses.
+Each saved pose has a `status`. New poses start at `1`, meaning waiting to run. The panel requests the oldest waiting pose, applies it to the sliders and sets its status to `0`. A microcontroller could poll the same endpoint, which is how the panel would connect to a physical arm.
 
-Automatically reset pose status after running.
+| Endpoint | Purpose |
+|---|---|
+| `save_pose.php` | Save six motor angles |
+| `get_all_poses.php` | List saved poses |
+| `get_run_pose.php` | Return the oldest pose waiting to run |
+| `update_status.php?id=` | Mark a pose as done |
+| `remove_pose.php?id=` | Delete a pose |
 
-Technologies Used
-Frontend: HTML, CSS, JavaScript
+## Getting started
 
-Backend: PHP
+You need PHP with MySQLi and a MySQL server; XAMPP provides both.
 
-Database: MySQL
+1. Copy this folder into your web root, such as `htdocs/robot-arm`.
+2. Create the database:
 
-Server: XAMPP / WAMP / MAMP (for local development)
-
-Database Setup
-Create a new MySQL database:
-
+```sql
 CREATE DATABASE robot_arm;
-Select the database:
-
 USE robot_arm;
-Create the table:
+
 CREATE TABLE poses (
     id INT AUTO_INCREMENT PRIMARY KEY,
     motor1 INT NOT NULL,
@@ -43,3 +48,18 @@ CREATE TABLE poses (
     motor6 INT NOT NULL,
     status TINYINT DEFAULT 1
 );
+```
+
+3. Copy `config.example.php` to `config.php` and enter your database settings.
+4. Open `http://localhost/robot-arm/`.
+
+## Limitations
+
+- This is the control interface only. Firmware for the arm is not part of this repository
+- There is no sign-in, so run it on a trusted local network
+
+## Next steps
+
+- Add ESP32 or Arduino firmware that polls for the next pose
+- Check joint limits on the server
+- Use POST for actions that change data, and add authentication

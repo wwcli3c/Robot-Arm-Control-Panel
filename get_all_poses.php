@@ -1,5 +1,5 @@
 <?php
-$conn = new mysqli("localhost", "root", "e112233E", "robot_arm");
+require 'db.php';
 $result = $conn->query("SELECT * FROM poses");
 $rows = [];
 while ($row = $result->fetch_assoc()) {

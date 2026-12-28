@@ -1,6 +1,8 @@
 <?php
 $id = $_GET['id'];
-$conn = new mysqli("localhost", "root", "e112233E", "robot_arm");
-$conn->query("UPDATE poses SET status = 0 WHERE id = $id");
+require 'db.php';
+$stmt = $conn->prepare("UPDATE poses SET status = 0 WHERE id = ?");
+$stmt->bind_param("i", $id);
+$stmt->execute();
 $conn->close();
 ?>

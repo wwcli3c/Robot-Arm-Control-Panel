@@ -1,12 +1,20 @@
-# Robot Arm Control Panel
+<p align="center"><img src="assets/banner.svg" width="100%" alt="Robot Arm Control Panel. Set six motors from the browser, save the pose, and queue it for the arm."></p>
 
 A web interface for positioning a six-motor robotic arm. Operators set each joint with a slider, save positions to a database, and load or queue them later.
 
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+<p align="center">
+  <a href="#demo"><img src="assets/nav/demo.svg" width="32%" alt="Demo: Save, load and run a pose"></a>
+  <a href="#how-it-works"><img src="assets/nav/how-it-works.svg" width="32%" alt="How it works: Panel, endpoints, database"></a>
+  <a href="#getting-started"><img src="assets/nav/run-it.svg" width="32%" alt="Run it: PHP and MySQL"></a>
+</p>
 
-![Control panel with six motor sliders and a table of saved poses](interface.png)
+<p align="center"><img src="https://img.shields.io/badge/PHP-777BB4?logo=php&amp;logoColor=white&amp;style=for-the-badge" alt="PHP"> <img src="https://img.shields.io/badge/MySQL-4479A1?logo=mysql&amp;logoColor=white&amp;style=for-the-badge" alt="MySQL"> <img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&amp;logoColor=black&amp;style=for-the-badge" alt="JavaScript"></p>
+
+## Demo
+
+<p align="center"><img src="assets/demo.gif" width="100%" alt="Moving the sliders, saving two poses, loading one and running it"></p>
+
+<sub>Recorded from the panel running on PHP with a local database.</sub>
 
 ## How it works
 
@@ -21,33 +29,21 @@ Each saved pose has a `status`. New poses start at `1`, meaning waiting to run. 
 
 | Endpoint | Purpose |
 |---|---|
-| `save_pose.php` | Save six motor angles |
-| `get_all_poses.php` | List saved poses |
-| `get_run_pose.php` | Return the oldest pose waiting to run |
-| `update_status.php?id=` | Mark a pose as done |
-| `remove_pose.php?id=` | Delete a pose |
+| `api/save_pose.php` | Save six motor angles |
+| `api/list_poses.php` | List saved poses |
+| `api/next_pose.php` | Return the oldest pose waiting to run |
+| `api/complete_pose.php?id=` | Mark a pose as done |
+| `api/delete_pose.php?id=` | Delete a pose |
 
 ## Getting started
 
 You need PHP with MySQLi and a MySQL server; XAMPP provides both.
 
 1. Copy this folder into your web root, such as `htdocs/robot-arm`.
-2. Create the database:
+2. Create the database by importing [`database/schema.sql`](database/schema.sql) in phpMyAdmin, or from a terminal:
 
-```sql
-CREATE DATABASE robot_arm;
-USE robot_arm;
-
-CREATE TABLE poses (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    motor1 INT NOT NULL,
-    motor2 INT NOT NULL,
-    motor3 INT NOT NULL,
-    motor4 INT NOT NULL,
-    motor5 INT NOT NULL,
-    motor6 INT NOT NULL,
-    status TINYINT DEFAULT 1
-);
+```bash
+mysql -u root -p < database/schema.sql
 ```
 
 3. Copy `config.example.php` to `config.php` and enter your database settings.
